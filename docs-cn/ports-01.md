@@ -1,4 +1,4 @@
-# PuLID\_ComfyUI · 接线图册
+# PuLID · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -16,17 +16,7 @@
 
 工作流标识 `ApplyPulid`　·　菜单 `pulid`
 
-```mermaid
-flowchart LR
-    N["Apply PuLID"]
-    A["model · MODEL<br/>pulid · PULID<br/>eva_clip · EVA_CLIP<br/>face_analysis · FACEANALYSIS<br/>另有 5 项"] -->|必填| N
-    B["attn_mask · MASK"] -->|可选| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply PuLID · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,17 +38,7 @@ flowchart LR
 
 工作流标识 `ApplyPulidAdvanced`　·　菜单 `pulid`
 
-```mermaid
-flowchart LR
-    N["Apply PuLID Advanced"]
-    A["model · MODEL<br/>pulid · PULID<br/>eva_clip · EVA_CLIP<br/>face_analysis · FACEANALYSIS<br/>另有 7 项"] -->|必填| N
-    B["attn_mask · MASK"] -->|可选| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply PuLID Advanced · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -82,13 +62,7 @@ flowchart LR
 
 工作流标识 `PulidEvaClipLoader`　·　菜单 `pulid`
 
-```mermaid
-flowchart LR
-    N["Load Eva Clip (PuLID)"]
-    N -->|输出| Z["EVA_CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Eva Clip (PuLID) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,15 +74,7 @@ flowchart LR
 
 工作流标识 `PulidInsightFaceLoader`　·　菜单 `pulid`
 
-```mermaid
-flowchart LR
-    N["Load InsightFace (PuLID)"]
-    A["provider · COMBO"] -->|必填| N
-    N -->|输出| Z["FACEANALYSIS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load InsightFace (PuLID) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,15 +87,7 @@ flowchart LR
 
 工作流标识 `PulidModelLoader`　·　菜单 `pulid`
 
-```mermaid
-flowchart LR
-    N["Load PuLID Model"]
-    A["pulid_file · COMBO"] -->|必填| N
-    N -->|输出| Z["PULID"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load PuLID Model · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

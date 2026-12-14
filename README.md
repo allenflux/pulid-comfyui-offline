@@ -1,25 +1,20 @@
-# PuLID ComfyUI
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="PuLID · 用参考人像约束生成角色的面部特征"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 从参考人像提取身份特征，再通过 PuLID 将这些特征注入生成模型。加载 PuLID、EVA-CLIP 与 InsightFace 后，可在高级入口调整身份约束的强度和作用阶段。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["载入参考人像"] --> B["提取身份特征"] --> C["调整身份约束强度"] --> D["采样对比人物特征"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![载入参考人像 → 提取身份特征 → 调整身份约束强度 → 采样对比人物特征](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.6**　·　**5** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install pulid-comfyui-offline@1.0.6 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install pulid-comfyui-offline@1.0.6 --mode local --no-deps --exit-on-
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -40,6 +35,10 @@ comfy node install pulid-comfyui-offline@1.0.6 --mode local --no-deps --exit-on-
 | [Load Eva Clip (PuLID)](docs-cn/ports-01.md#node-3) | `PulidEvaClipLoader` | 0 / 0 | `EVA_CLIP` |
 | [Load InsightFace (PuLID)](docs-cn/ports-01.md#node-4) | `PulidInsightFaceLoader` | 1 / 0 | `FACEANALYSIS` |
 | [Load PuLID Model](docs-cn/ports-01.md#node-5) | `PulidModelLoader` | 1 / 0 | `PULID` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
